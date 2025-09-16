@@ -1,0 +1,103 @@
+nav {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    background-color: rgb(13, 15, 18);
+}
+
+nav ul a {
+    cursor: pointer;
+}
+
+nav ul a:hover {
+    color: aqua;
+    border-bottom: 2px solid wheat;
+}
+
+.active {
+    color: aqua;
+    border-bottom: 2px solid wheat;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+    list-style: none;
+    font-size: 20px;
+}
+
+nav h1 {
+    font-size: 30px;
+    background: linear-gradient(to right, rgb(66, 180, 205), white);
+    background-clip: text;
+    color: transparent;
+}
+
+.hamburger {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-direction: column;
+    display: none;
+    cursor: pointer;
+}
+
+.ham {
+    width: 40px;
+    height: 2px;
+    background-color: aliceblue;
+    transition: all 0.5s;
+}
+
+.mobilemenu {
+    position: absolute;
+    top: 80px;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(13, 15, 18, 0.475);
+    backdrop-filter: blur(7px);
+    right: 0;
+    transform: translateX(100%);
+    flex-direction: column;
+    transition: all 0.5s;
+    gap: 50px;
+}
+
+.activemobile {
+    transform: translateX(0%);
+}
+
+.activeham .ham:nth-child(1) {
+    transform: rotate(45deg);
+    position: relative;
+    top: 0px;
+}
+
+.activeham .ham:nth-child(2) {
+    transform: rotate(-45deg);
+    position: relative;
+    top: -11px;
+}
+
+.activeham .ham:nth-child(3) {
+    opacity: 0;
+}
+
+@media (max-width:750px) {
+    .desktopmenu {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
